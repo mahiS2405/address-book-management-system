@@ -107,7 +107,7 @@ int main()
     {
         SET_COLOR(RESET);
         printf("\nAddress book menu\n"); /* Give a prompt message for a user */
-        printf("1.Add contact\n2.search contact\n3.Edit contact\n4.Delete contact\n5.Display contact\n6.Save contact\n7.Exit\n"); 
+        printf("1.Add contact\n2.search contact\n3.Edit contact\n4.Delete contact\n5.Display contact\n6.Save contact\n7.Save & Exit\n8.Exit\n"); 
         SET_COLOR(YELLOW);
         printf("Enter the option >> ");
         SET_COLOR(MAGENTA);
@@ -173,10 +173,17 @@ int main()
             }
             SET_COLOR(GREEN);
             printf("contact saved\n");
-            return 0;
+            break;
             }
-            
+
         case 7:
+            save_contacts(&addressbook);
+            SET_COLOR(GREEN);
+            printf("contact saved\n");
+            SET_COLOR(RESET);
+            return 0;
+
+        case 8:
             SET_COLOR(RESET);
             printf("Exit\n");
             return 0;
