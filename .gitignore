@@ -1,0 +1,22 @@
+# Compiled binaries and object files
+a.out
+addbook
+test_addressbook
+*.o
+*.out
+*.exe
+*.obj
+
+# Editor and IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Test temporary artifacts
+tests/tmp_run/
