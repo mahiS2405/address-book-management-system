@@ -135,9 +135,6 @@ addbook/
 │       └── ci.yml          # GitHub Actions CI workflow (build & test on Ubuntu)
 ├── .gitignore              # Excludes binaries, object files, and editor/OS artifacts
 ├── LICENSE                 # MIT License
-├── CHANGELOG.md            # Version history and notable fixes
-├── CONTRIBUTING.md         # Guidelines for contributing
-├── SECURITY.md             # Security policy and input/memory boundaries
 └── README.md               # Project documentation
 ```
 
