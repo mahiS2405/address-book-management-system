@@ -1,5 +1,7 @@
 # Address Book Management System
 
+[![C Build & Test](https://github.com/mahiS2405/address-book-management-system/actions/workflows/ci.yml/badge.svg)](https://github.com/mahiS2405/address-book-management-system/actions/workflows/ci.yml)
+
 A lightweight, menu-driven console contact manager written in C (`C11`) with input validation, duplicate prevention, ANSI color-coded terminal output, and persistent CSV file storage.
 
 ---
@@ -60,7 +62,8 @@ Address book menu
 4.Delete contact
 5.Display contact
 6.Save contact
-7.Exit
+7.Save & Exit
+8.Exit
 Enter the option >>
 ```
 
@@ -101,12 +104,14 @@ flowchart TD
     E --> I["4. Delete Contact -> delete_contact()"]
     E --> J["5. Display Contact -> list_contacts()"]
     E --> K["6. Save Contact -> save_contacts()"]
-    E --> L["7. Exit"]
+    E --> L["7. Save & Exit -> save_contacts() & return"]
+    E --> N["8. Exit"]
     F --> M["validate.c (validate_* & isunique)"]
     G --> M
     H --> M
     I --> M
-    K --> N["Write #count + CSV rows to storage.csv"]
+    K --> O["Write #count + CSV rows to storage.csv"]
+    L --> O
 ```
 
 ---
@@ -125,6 +130,9 @@ addbook/
 ├── tests/
 │   ├── test_addressbook.c  # Unit tests for validation, search, uniqueness, and deletion
 │   └── test_cli.sh         # End-to-end CLI integration tests in an isolated temp directory
+├── .github/
+│   └── workflows/
+│       └── ci.yml          # GitHub Actions CI workflow (build & test on Ubuntu)
 ├── .gitignore              # Excludes binaries, object files, and editor/OS artifacts
 ├── LICENSE                 # MIT License
 ├── CHANGELOG.md            # Version history and notable fixes
@@ -207,9 +215,10 @@ Or run the compiled binary directly:
 5. **Display All Contacts (Option `5`)**:
    - Lists all contacts currently loaded in memory with index, name, number, and email.
 
-6. **Save Contacts (Option `6`)** or **Exit Without Saving (Option `7`)**:
-   - Option `6` writes `#<count>` followed by `name, number, mail` lines to `storage.csv` and exits (if 0 contacts exist, it writes `#0` and returns to the menu).
-   - Option `7` exits immediately without overwriting `storage.csv`.
+6. **Save Contacts (Option `6`)**, **Save & Exit (Option `7`)**, or **Exit Without Saving (Option `8`)**:
+   - Option `6` writes `#<count>` followed by `name, number, mail` lines to `storage.csv` and returns to the menu so you can continue working.
+   - Option `7` saves all contacts to `storage.csv` and exits the program.
+   - Option `8` exits immediately without overwriting `storage.csv`.
 
 ### `storage.csv` File Format
 
@@ -257,7 +266,6 @@ make clean
 - Support dynamic memory allocation (`malloc`/`realloc`) instead of the fixed 100-contact limit and 15-result search cap.
 - Support longer names/email addresses and top-level domains beyond `.com` (e.g., `.org`, `.in`, `.edu`).
 - Add case-insensitive search and sorting options (alphabetical by name).
-- Add an option to save contacts without immediately exiting the program.
 - Support RFC-4180 CSV quoting/escaping if commas are introduced in fields.
 
 ---

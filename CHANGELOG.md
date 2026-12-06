@@ -2,6 +2,17 @@
 
 All notable changes to the **Address Book Management System** are documented in this file.
 
+## [1.2.0] - 2026-12-06
+
+### Changed
+- Updated menu option `6` (`Save contact`) to save `storage.csv` and return to the main menu instead of exiting immediately.
+- Added menu option `7` (`Save & Exit`) and moved exit-without-saving to option `8` (`Exit`).
+
+### Added
+- GitHub Actions CI workflow (`.github/workflows/ci.yml`) to build and run `make test` on pushes and pull requests to `main`.
+- CI status badge and updated usage guide in `README.md`.
+- CLI integration tests covering option `6` (save and continue), option `7` (`Save & Exit`), and option `8` (`Exit`).
+
 ## [1.1.0] - 2026-12-06
 
 ### Fixed
